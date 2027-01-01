@@ -3,7 +3,7 @@
 import requests
 
 from ..client import BaseClient
-from ..errors import ApiKeyRequiredError, ApiError
+from ..errors import ApiKeyRequiredError
 from ..types.account import UsageResponse
 
 
@@ -24,6 +24,4 @@ class AccountModule:
             headers={"Accept": "application/json"},
             timeout=self._client.timeout,
         )
-        if not response.ok:
-            raise ApiError(response.status_code, f"Failed to fetch usage: {response.reason}")
-        return response.json()
+        return self._client._handle_response(response, "/usage")
